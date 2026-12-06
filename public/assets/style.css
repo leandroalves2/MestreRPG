@@ -207,6 +207,11 @@ button.link { background: none; border: 0; color: var(--ouro); cursor: pointer; 
 .galeria figcaption { padding: .4rem .6rem; font-size: .85rem; }
 .galeria.pequena { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); margin: 1rem 0; }
 .galeria.pequena img { height: 130px; }
+.galeria figure form { padding: .3rem .4rem; }
+.galeria-add { margin: 0; }
+.galeria-add label { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .3rem; height: 130px; border: 2px dashed var(--borda); border-radius: 8px; color: var(--suave); cursor: pointer; text-align: center; padding: .5rem; }
+.galeria-add label:hover { border-color: var(--ouro2); color: var(--ouro); }
+.galeria-add input[type=file] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 img.zoom { cursor: zoom-in; }
 
 .info { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: .6rem; margin: 1rem 0; }

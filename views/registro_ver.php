@@ -95,13 +95,32 @@ $pct = $pvMax > 0 ? max(0, min(100, (int) round($pvAtual / $pvMax * 100))) : 0;
     </section>
 <?php endif; ?>
 
-<?php if (!empty($reg['imagens'])): ?>
+<section class="galeria-reg">
+    <h2 class="nao-imprimir">🖼️ Galeria</h2>
     <div class="galeria pequena">
-        <?php foreach ($reg['imagens'] as $arq): ?>
-            <figure><img class="zoom" src="<?= e(imagem_url($arq)) ?>" alt="<?= e($reg['titulo']) ?>"></figure>
+        <?php foreach ($reg['imagens'] ?? [] as $arq): ?>
+            <figure>
+                <img class="zoom" src="<?= e(imagem_url($arq)) ?>" alt="<?= e($reg['titulo']) ?>">
+                <form class="nao-imprimir" method="post" action="<?= e(url(['p' => 'imagem_excluir'])) ?>" data-confirma="Remover esta imagem?">
+                    <?= csrf_campo() ?>
+                    <input type="hidden" name="id" value="<?= e($reg['id']) ?>">
+                    <input type="hidden" name="arq" value="<?= e($arq) ?>">
+                    <button class="btn btn-sec btn-mini" type="submit">Remover</button>
+                </form>
+            </figure>
         <?php endforeach; ?>
+        <form class="galeria-add nao-imprimir" method="post" action="<?= e(url(['p' => 'anexar'])) ?>" enctype="multipart/form-data">
+            <?= csrf_campo() ?>
+            <input type="hidden" name="colecao" value="registros">
+            <input type="hidden" name="id" value="<?= e($reg['id']) ?>">
+            <label>
+                <span>＋ Adicionar imagens</span>
+                <small>Clique ou arraste. Pode escolher várias.</small>
+                <input type="file" name="arquivos[]" accept="image/*" multiple data-auto>
+            </label>
+        </form>
     </div>
-<?php endif; ?>
+</section>
 
 <?php if ($pvMax > 0): ?>
     <div class="pv">
