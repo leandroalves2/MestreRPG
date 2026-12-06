@@ -265,6 +265,16 @@ function act_anexar(): void
     redirecionar($col === 'campanhas' ? ['p' => 'campanha', 'id' => $d['id']] : ['p' => 'reg_ver', 'id' => $d['id']]);
 }
 
+function act_imagem_excluir(): void
+{
+    $d = Store::ler('registros', $_POST['id'] ?? '') ?? nao_encontrado();
+    $d['imagens'] = Imagens::manter($d['imagens'] ?? [], [(string) ($_POST['arq'] ?? '')]);
+    $d = Store::salvar('registros', $d);
+    tocar_campanha($d['campanha_id']);
+    flash('Imagem removida.');
+    redirecionar(['p' => 'reg_ver', 'id' => $d['id']]);
+}
+
 function act_anexo_excluir(): void
 {
     $col = ($_POST['colecao'] ?? '') === 'campanhas' ? 'campanhas' : 'registros';

@@ -54,6 +54,9 @@ switch ($p) {
     case 'anexar':
         $post ? act_anexar() : redirecionar(['p' => 'home']);
         break;
+    case 'imagem_excluir':
+        $post ? act_imagem_excluir() : redirecionar(['p' => 'home']);
+        break;
     case 'anexo_excluir':
         $post ? act_anexo_excluir() : redirecionar(['p' => 'home']);
         break;
